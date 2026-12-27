@@ -126,7 +126,7 @@ The evaluator's recorded run is also checked in at [`backend/evals/latest_result
 ---
 
 ## Deployment Notes
-- **Backend + `/mcp`**: Deploy `backend/Dockerfile` to Render, Railway, or Fly.io with `NVIDIA_API_KEY`, `LLM_MODEL=qwen/qwen4-35b-a3b`, a strong `JWT_SECRET`, and a persistent `DATABASE_URL` (Neon/Supabase Postgres) for production.
+- **Backend + `/mcp`**: Deploy `backend/Dockerfile` to Render, Railway, or Fly.io with `NVIDIA_API_KEY`, `LLM_MODEL=qwen/qwen4-35b-a3b`, a strong `JWT_SECRET`, and a persistent PostgreSQL `DATABASE_URL` (Prisma Postgres, Neon, or Supabase). The backend uses SQLAlchemy with the PostgreSQL driver in `backend/requirements.txt`; it does not use Prisma ORM.
 - **Frontend**: Deploy `frontend/` to Vercel with `NEXT_PUBLIC_API_URL` pointing to your deployed backend URL.
 - See [ARCHITECTURE.md](./ARCHITECTURE.md) for system design, guardrail architecture, and walkthrough details.
 # accio
